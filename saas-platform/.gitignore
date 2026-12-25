@@ -36,7 +36,9 @@ build/
 .env
 .dockerignore
 
-### Local knowledge base — NEVER commit (personal learning/interview notes) ###
+### Local knowledge base and tooling - NEVER commit ###
+Notes/
 .claude/
+.claude-code-gui/
 interview-preparation/
 interviewprep/
