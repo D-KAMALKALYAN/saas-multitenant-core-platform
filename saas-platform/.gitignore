@@ -35,3 +35,11 @@ build/
 
 .env
 .dockerignore
+
+# Personal learning notes - local only, never commit
+Notes/
+
+# Local tooling and private project notes
+.claude/
+.claude-code-gui/
+interviewprep/

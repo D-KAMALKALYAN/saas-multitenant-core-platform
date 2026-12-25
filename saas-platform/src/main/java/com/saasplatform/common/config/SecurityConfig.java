@@ -70,20 +70,20 @@ public class SecurityConfig {
                 )
 
 
-                .addFilterBefore(rateLimitFilter,
-                        UsernamePasswordAuthenticationFilter.class)
-
+                // Custom filter order. Each filter is anchored to the previous one so the order
+                // is explicit. Rate limiting and usage tracking need the tenant, so they must
+                // run AFTER the authentication filters that populate TenantContext.
+                // Intended order: correlation -> api key -> jwt -> rate limit -> usage
                 .addFilterBefore(apiKeyFilter,
                         UsernamePasswordAuthenticationFilter.class)
 
-                .addFilterBefore(jwtAuthenticationFilter,
-                        UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(correlationIdFilter, ApiKeyAuthenticationFilter.class)
 
-                .addFilterBefore(correlationIdFilter, JwtAuthenticationFilter.class)
+                .addFilterAfter(jwtAuthenticationFilter, ApiKeyAuthenticationFilter.class)
 
-                .addFilterAfter(usageTrackingFilter,
-                    RateLimitFilter.class
-                );
+                .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class)
+
+                .addFilterAfter(usageTrackingFilter, RateLimitFilter.class);
 
         return http.build();
     }
